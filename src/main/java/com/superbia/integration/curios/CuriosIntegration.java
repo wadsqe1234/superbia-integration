@@ -12,15 +12,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
-/**
- * Curios integration entry point. Only loaded by {@code Integrations} when Curios is
- * present; the {@code init} signature contains no Curios types.
- *
- * <p>Registers the Superbia Portable Black Hole Information Reader as a curio (valid in any
- * slot through the {@code curios:curio} item tag shipped with this mod) and registers a
- * {@link com.superbia.api.PortableReaderSource} backed by the player's equipped curios so
- * the core hotkey can open it while equipped.</p>
- */
+/** Registers the Portable Black Hole Reader as a Curio and as an equipped-reader source. */
 public final class CuriosIntegration {
     /** Registry id of the Superbia portable reader item. */
     public static final ResourceLocation PORTABLE_READER_ID =
@@ -30,7 +22,7 @@ public final class CuriosIntegration {
     }
 
     public static void init(IEventBus modBus) {
-        // Registries and configs are ready on common setup; enqueue to the main thread.
+        // Enqueue until registries and configs are ready.
         modBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(CuriosIntegration::register));
     }
 
@@ -49,7 +41,7 @@ public final class CuriosIntegration {
         IntegrationLog.info("curios integration initialized (portable reader equippable in any slot)");
     }
 
-    /** The Superbia portable reader item, or {@code null} if it is not registered. */
+    /** Registered portable reader item, or {@code null} when absent. */
     static Item portableReader() {
         return BuiltInRegistries.ITEM.get(PORTABLE_READER_ID);
     }

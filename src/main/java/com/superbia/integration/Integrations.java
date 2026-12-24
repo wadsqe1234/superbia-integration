@@ -5,14 +5,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 
 /**
- * Target mod detection and dispatch.
- *
- * <p>Shared code: this class must never import or reference any target mod type.
- * A target mod is optional: the integration is active whenever the target mod is
- * installed in the same Minecraft 1.21.1 instance (no target-mod version gate) and is
- * skipped with a log line when absent. Each entry point is isolated in its own
- * {@code try/catch (Throwable)} so one failing integration never prevents the other one
- * (or Superbia) from starting.</p>
+ * Detects optional mods and dispatches their integration entry points.
+ * Shared code must not reference target-mod classes; each entry point is isolated in try/catch.
  */
 public final class Integrations {
     private Integrations() {
@@ -71,11 +65,7 @@ public final class Integrations {
         return ModList.get().isLoaded(modid);
     }
 
-    /**
-     * True when the optional integration named by its modid is installed. The add-on is
-     * built for Minecraft 1.21.1, so any target mod loaded in this instance targets the
-     * same game version; no target-mod version comparison is done.
-     */
+    /** True when the optional mod with this id is loaded. */
     public static boolean isIntegrationSupported(String modid) {
         return switch (modid) {
             case "projecte", "create", "ae2", "curios", "iris" -> present(modid);

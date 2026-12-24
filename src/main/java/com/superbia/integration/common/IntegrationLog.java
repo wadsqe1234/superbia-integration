@@ -3,11 +3,7 @@ package com.superbia.integration.common;
 import com.mojang.logging.LogUtils;
 import org.slf4j.Logger;
 
-/**
- * Shared logger with the {@code [superbia_integration]} prefix.
- *
- * <p>Placeholders use SLF4J {@code {}} syntax (not {@code %s}).</p>
- */
+/** Logger with the {@code [superbia_integration]} prefix; uses SLF4J {@code {}} placeholders. */
 public final class IntegrationLog {
     public static final String PREFIX = "[superbia_integration]";
     private static final Logger LOGGER = LogUtils.getLogger();

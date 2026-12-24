@@ -4,10 +4,7 @@ import com.superbia.api.storage.StorageSearchEntry;
 import com.superbia.api.storage.StorageSearchProvider;
 import java.util.function.BooleanSupplier;
 
-/**
- * Storage search provider backed by {@link PinyinMatcher}. Pure JDK + core API types, so it
- * can be unit tested without Minecraft classes. The enable flag is read on every call.
- */
+/** Storage search provider backed by {@link PinyinMatcher}; reads the enable flag on every call. */
 public final class PinyinSearchProvider implements StorageSearchProvider {
     private final PinyinMatcher matcher;
     private final BooleanSupplier enabled;

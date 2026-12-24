@@ -15,10 +15,7 @@ import org.joml.Matrix4f;
 import java.lang.reflect.Field;
 import java.util.Map;
 
-/**
- * Iris 光影包启用时的暗物质能量护盾回退渲染：原版普通半透明管线 + 8 相位烘焙球面贴图。
- * 定尺寸 scale=1.0，只由强度驱动渐显/渐隐（与核心一致）。
- */
+/** Renders the baked energy shield ellipsoid with fixed scale and strength-driven fade. */
 public final class IrisShieldRenderer {
     private IrisShieldRenderer() {}
 
@@ -83,7 +80,7 @@ public final class IrisShieldRenderer {
         }
         if (any) buffers.endBatch(IrisFallbackTypes.SHIELD_TYPE);
 
-        // 只绘制烘焙主壳：额外的顶点色边缘壳在 MakeUp 下会形成灰紫雾罩并盖住晶格。
+        // Baked main shell only; a vertex-colored rim shell fogged the lattice under MakeUp.
     }
 
     private static void shell(VertexConsumer vc, PoseStack pose, Matrix4f m, float strength, int frame) {

@@ -11,12 +11,7 @@ import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;
 
-/**
- * 物品 cosmic 星空层的烘焙回退，沿用旧版 2.1.5 的调参实现：
- * 在物品姿态空间绘制一整张 1×1 星幕四边形（z=0.532 或 0.468），采样该物品的 48 帧（盔甲图标 16 帧）
- * 动态星空序列贴图；因此 GUI、手持（第一/第三人称）、掉落、展示框等所有显示上下文一致可见。
- * 仅对核心 CosmicBakedModel 映射的同一批模型生效。
- */
+/** Draws a baked star-overlay quad in item pose space using the item's animation strip. */
 public final class IrisCosmicItemRenderer {
     private IrisCosmicItemRenderer() {}
 

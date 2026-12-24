@@ -22,36 +22,33 @@ repositories {
 }
 
 dependencies {
-    // Core is compiled against its published API artifact (com.superbia.api only).
+    // Core API artifact (com.superbia.api only).
     compileOnly "com.superbia:superbia:3.0.0"
-    // Local target mod jars: compile-time only. Never packaged into the output jar.
+    // Target mod jars: compile-time only, never packaged.
     compileOnly files(
             'libs/ProjectE-1.21.1-PE1.1.0.jar',
             'libs/create-1.21.1-6.0.10.jar',
             'libs/appliedenergistics2-19.2.20.jar',
             'libs/curios-neoforge-9.6.1-1.21.1.jar'
     )
-    // Superbia is required in every dev run. ModDevGradle (MC <= 1.21.8) loads mod jars
-    // found on the run classpath. ProjectE / Create / AE2 / Curios are supplied per run directory in mods/.
+    // Superbia is the required runtime mod; other target mods are supplied per run directory.
     runtimeOnly files('libs/superbia-3.0.0.jar')
 
-    // Skeleton test stub (B stage).
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
-    // Pure-JDK API tests (StorageSearchApi has no Minecraft dependencies).
+    // Pure-JDK tests.
     testImplementation("com.superbia:superbia:3.0.0") { transitive = false }
 }
 
 neoForge {
     version = project.neo_version
     runs {
-        // Default dev client (also the panel's test client target): Superbia + this mod
-        // + ProjectE + Create + AE2 (syncTargetMods fills run/mods).
+        // Default dev client (run/mods holds the optional target mods).
         client {
             client()
             gameDirectory = file('run')
         }
-        // Second full client run directory (Superbia + this mod + ProjectE + Create + AE2).
+        // Second full client run directory.
         clientAll {
             client()
             gameDirectory = file('run-all')
@@ -86,7 +83,7 @@ neoForge {
             gameDirectory = file('run-server-curios')
             programArgument '--nogui'
         }
-        // No data run: all data files are hand-written (no generated resource source set).
+        // Data files are hand-written.
     }
     mods {
         "${mod_id}" {
@@ -95,7 +92,7 @@ neoForge {
     }
 }
 
-// Only expand placeholders in neoforge.mods.toml (avoid expanding any other resource).
+// Expand placeholders in neoforge.mods.toml only.
 processResources {
     filesMatching('META-INF/neoforge.mods.toml') {
         expand project.properties
@@ -106,7 +103,7 @@ test {
     useJUnitPlatform()
 }
 
-// Copy the target mod jars from libs/ into the per-scenario run directories.
+// Copy libs/ target jars into each run directory.
 tasks.register('syncTargetMods') {
     description = 'Copy ProjectE / Create / AE2 jars from libs/ into scenario run directories'
     group = 'superbia'

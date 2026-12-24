@@ -1,6 +1,5 @@
-# NeoForge 1.21.1 (21.1.x) requires modLoader / loaderVersion to be declared explicitly;
-# license is mandatory too. Placeholders are expanded by processResources at build time
-# from gradle.properties. Keep this file ASCII-only.
+# NeoForge 1.21.1 requires modLoader, loaderVersion and license.
+# Placeholders come from gradle.properties; keep this file ASCII-only.
 modLoader="javafml"
 loaderVersion="[1,)"
 license="${mod_license}"

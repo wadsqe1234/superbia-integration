@@ -8,18 +8,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Pure-JDK pinyin matcher for item display names.
- *
- * <p>A name is tokenized into Han characters (each carrying its full readings and their
- * first-letter initials as alternatives) and folded Latin/digit runs. A query is folded to
- * lowercase ASCII letters and digits (tones, whitespace and punctuation removed). The query
- * matches when it is a substring of some concatenation of the per-token alternatives — this
- * covers full pinyin, initials, substrings inside syllables, cross-syllable substrings and
- * mixed Chinese+Latin names. Polyphonic characters contribute all their readings.</p>
- *
- * <p>Matching uses a KMP automaton for the query and keeps the set of reachable automaton
- * states across tokens, so alternative readings never blow up combinatorially. Per-name
- * token lists are cached by display name.</p>
+ * Pure-JDK pinyin matcher for item names. Supports full pinyin, initials, syllable and
+ * cross-syllable substrings, polyphonic readings and mixed Chinese/Latin names.
  */
 public final class PinyinMatcher {
     private static final int ALPHABET = 36; // a-z, 0-9
@@ -42,8 +32,7 @@ public final class PinyinMatcher {
 
     /**
      * @param displayName item display name in the current language
-     * @param query       the core-normalized query (further normalized here: tone marks,
-     *                    whitespace and punctuation are removed; case is folded)
+     * @param query search query (normalized here)
      */
     public boolean matches(String displayName, String query) {
         if (displayName == null || displayName.isEmpty() || query == null) {
@@ -88,7 +77,7 @@ public final class PinyinMatcher {
         return false;
     }
 
-    /** Fold query to lowercase ASCII letters/digits: NFKC, umlaut to v, strip tone marks. */
+    /** Keeps lowercase ASCII letters and digits; folds tones, accents and umlauts. */
     static String normalizeQuery(String query) {
         String s = Normalizer.normalize(query, Normalizer.Form.NFKC);
         StringBuilder mapped = new StringBuilder(s.length());
@@ -165,7 +154,7 @@ public final class PinyinMatcher {
         for (String reading : readings) {
             addReading(options, reading);
             if (reading.indexOf('v') >= 0) {
-                // Accept both lv/nv-style and lu/nu-style input for readings with ü.
+                // Accept both lv/nv and lu/nu spellings for ü.
                 addReading(options, reading.replace('v', 'u'));
             }
         }
@@ -180,7 +169,7 @@ public final class PinyinMatcher {
         options.add(reading.substring(0, 1));
     }
 
-    /** Fold a non-Han code point to lowercase ASCII letters/digits (empty for separators). */
+    /** Keeps lowercase ASCII letters and digits only. */
     private static String foldAscii(int codePoint) {
         String s = Normalizer.normalize(new String(Character.toChars(codePoint)), Normalizer.Form.NFKC);
         s = Normalizer.normalize(s, Normalizer.Form.NFD);
@@ -208,7 +197,7 @@ public final class PinyinMatcher {
         return 0;
     }
 
-    /** KMP DFA for substring search of {@code q}; states 0..m-1, m means matched. */
+    /** KMP DFA for substring search; state m means matched. */
     private static int[][] buildDfa(String q) {
         int m = q.length();
         int[] lps = new int[m];

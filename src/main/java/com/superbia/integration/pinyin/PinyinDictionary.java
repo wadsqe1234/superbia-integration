@@ -8,13 +8,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Immutable Han-character to tone-less pinyin readings table, loaded from the bundled TSV
- * (generated from mozillazg/pinyin-data, MIT; see {@code LICENSE-pinyin-data.txt} next to
- * the resource). Only the standard JDK is used.
- */
+/** Immutable Han-character to tone-less pinyin reading table loaded from the bundled TSV (MIT data). */
 public final class PinyinDictionary {
-    /** Classpath location of the bundled dictionary. */
+    /** Classpath path of the bundled dictionary. */
     public static final String RESOURCE = "/assets/superbia_integration/pinyin/mandarin.tsv";
 
     private final Map<Integer, String[]> readings;
@@ -34,7 +30,7 @@ public final class PinyinDictionary {
         }
     }
 
-    /** Reads the TSV format: one line per character, {@code <char>\t<reading>[,<reading>...]}. */
+    /** Parses TSV lines of {@code <char>\t<reading>[,<reading>...]}. */
     public static PinyinDictionary load(InputStream in) throws IOException {
         Map<Integer, String[]> map = new HashMap<>(32768);
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
@@ -53,7 +49,7 @@ public final class PinyinDictionary {
         return new PinyinDictionary(Map.copyOf(map));
     }
 
-    /** Tone-less readings of the character (lowercase a-z), or {@code null} if unknown. */
+    /** Tone-less lowercase readings for the character, or {@code null} when unknown. */
     public String[] readings(char ch) {
         return readings.get((int) ch);
     }

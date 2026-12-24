@@ -14,16 +14,9 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
-/**
- * AE2 integration entry point. Only loaded by {@code Integrations} when AE2 is present;
- * the {@code init} signature contains no AE2 types.
- *
- * <p>Registers the {@code AECapabilities.ME_STORAGE} capability on the Superbia Black Hole
- * Interface block entity type (looked up by registry id, so no core internal class is
- * referenced). The capability exposes the interface's bound storage channel directly.</p>
- */
+/** Registers AE2's ME storage capability on the Superbia Black Hole Interface. */
 public final class Ae2Integration {
-    /** Registry id of the Superbia Black Hole Interface block entity type. */
+    /** Block entity registry id of the Black Hole Interface. */
     public static final ResourceLocation INTERFACE_BE_ID =
             ResourceLocation.fromNamespaceAndPath("superbia", "artificial_blackhole_interface");
 
@@ -32,7 +25,7 @@ public final class Ae2Integration {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(Ae2Integration::onRegisterCapabilities);
-        // The "initialized" line is emitted on common setup, after configs are loaded.
+        // Log after configs are loaded.
         modBus.addListener(FMLCommonSetupEvent.class, event ->
                 IntegrationLog.info("ae2 integration initialized (storage_bus_bridge={})",
                         IntegrationConfig.ae2StorageBusBridgeEnabled()));

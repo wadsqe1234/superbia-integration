@@ -22,12 +22,8 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 
 /**
- * Lets ProjectE's recipe mapping understand {@code superbia:pride_crafting_table} recipes,
- * so every item made in the Superbia crafting table gets EMC derived from its ingredients
- * by ProjectE's normal calculation instead of hard-coded values.
- *
- * <p>Discovered by ProjectE's {@code AnnotationHelper.getRecipeTypeMappers()} through the
- * {@link RecipeTypeMapper} annotation (public class + public no-arg constructor).</p>
+ * Maps {@code superbia:pride_crafting_table} recipes for ProjectE's EMC calculation.
+ * Discovered through the public {@code @RecipeTypeMapper} annotation.
  */
 @RecipeTypeMapper(requiredMods = {"superbia"})
 public class PrideCraftingRecipeTypeMapper implements IRecipeTypeMapper {
@@ -56,7 +52,7 @@ public class PrideCraftingRecipeTypeMapper implements IRecipeTypeMapper {
         for (Ingredient ingredient : recipe.getIngredients()) {
             ItemStack[] matches = ingredient.getItems();
             if (matches.length == 0) {
-                // Empty tag/ingredient: handled, but cannot map this recipe right now.
+                // Empty ingredient: cannot map this recipe.
                 return true;
             }
             if (matches.length == 1) {
@@ -80,8 +76,7 @@ public class PrideCraftingRecipeTypeMapper implements IRecipeTypeMapper {
                 addIngredient(inputs, stacks.getFirst());
                 continue;
             }
-            // Tag ingredient with several options: use ProjectE's fake group (same approach
-            // as its vanilla recipe mapper) so the cheapest matching item defines the EMC.
+// Use ProjectE's fake group so the cheapest matching item defines the EMC.
             Object2IntMap<NormalizedSimpleStack> rawMatches = new Object2IntOpenHashMap<>(stacks.size());
             for (ItemStack stack : stacks) {
                 rawMatches.put(NSSItem.createItem(stack), 1);

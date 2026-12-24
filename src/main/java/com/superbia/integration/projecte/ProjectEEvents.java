@@ -9,9 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * ProjectE game-bus listeners. Only loaded when ProjectE is present.
- */
+/** ProjectE EMC remap diagnostic listener (loaded only with ProjectE). */
 public final class ProjectEEvents {
     private static final String SUPERBIA_NAMESPACE = "superbia";
 
@@ -38,10 +36,7 @@ public final class ProjectEEvents {
         NeoForge.EVENT_BUS.addListener(EMCRemapEvent.class, ProjectEEvents::onEmcRemap);
     }
 
-    /**
-     * Fired by ProjectE after every EMC remap ({@code EMCMappingHandler.fireEmcRemapEvent()},
-     * including {@code /reload}); logs the resolved values as a diagnostics line.
-     */
+    /** Logs resolved Superbia EMC values after each ProjectE remap. */
     public static void onEmcRemap(EMCRemapEvent event) {
         if (!IntegrationConfig.projecteEnabled()) {
             return;

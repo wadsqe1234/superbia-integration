@@ -7,11 +7,7 @@ import com.superbia.integration.Integrations;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 
-/**
- * Registers one Superbia guide entry per installed optional integration under the "intro"
- * category through the core's public {@link GuideApi}. The core merges registered entries
- * on every data-pack reload and syncs the combined table to clients itself.
- */
+/** Registers one Intro guide entry for each installed optional integration. */
 public final class IntegrationGuideEntries {
     public static final String PROJECTE_ENTRY_ID = "integration_projecte";
     public static final String CREATE_ENTRY_ID = "integration_create";

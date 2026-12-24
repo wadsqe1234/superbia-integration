@@ -12,21 +12,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 /**
- * Registers a NeoForge {@code ItemHandler} capability for the three Superbia machine block
- * entity types so Create logistics (funnels, chutes, mechanical arms) can automate them.
- * The block entity types are looked up by registry id (no Superbia class references) and
- * the handler only uses the vanilla {@link Container} interface.
- *
- * <p>Slot roles (from the Superbia block entity sources):</p>
- * <ul>
- *   <li>{@code superbia:dark_matter_lab}: slot 0 = catalyst (1 artificial black hole, insert
- *       only), slot 1 = output (extract only).</li>
- *   <li>{@code superbia:pride_matter_compressor}: slot 0 = input (swallowed on insert),
- *       slot 1 = output (extract only).</li>
- *   <li>{@code superbia:pride_origin_analyst}: slot 0 = material (insert), slot 1 = catalyst
- *       (1 artificial black hole, insert), slot 2 = output (extract only).</li>
- * </ul>
- * <p>All sides share the same handler (no per-face differentiation in this version).</p>
+ * Exposes the ItemHandler capability for the Dark Matter Laboratory, Matter Compressor and
+ * Origin Analyst. Cleared channels are skipped at registration; all faces share one handler.
  */
 public final class CreateAutomation {
     private static final String SUPERBIA_NAMESPACE = "superbia";

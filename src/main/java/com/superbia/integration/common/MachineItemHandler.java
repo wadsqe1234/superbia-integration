@@ -5,21 +5,9 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * Wraps a vanilla {@link Container} (a Superbia machine block entity) as a NeoForge
- * {@link IItemHandler} for automation (Create funnels, chutes, mechanical arms, ...).
- *
- * <p>Shared code: this class only uses vanilla + NeoForge types and never references
- * any Superbia class. Slot roles are configured by the caller.</p>
- *
- * <ul>
- *   <li>Insertion only happens in {@code insertSlots}; extraction only from {@code extractSlots}.</li>
- *   <li>A slot listed in {@code swallowSlots} consumes items on insertion: the whole stack is
- *       handed to {@link Container#setItem(int, ItemStack)} (machines such as the Pride Matter
- *       Compressor accumulate progress there and clear the slot), so the inserted amount is
- *       reported as fully consumed with no duplication.</li>
- *   <li>Other insertable slots follow the container rules: {@link Container#canPlaceItem(int, ItemStack)},
- *       existing stack compatibility, per-slot limit and {@code getMaxStackSize()}.</li>
- * </ul>
+ * Exposes a machine's vanilla {@link Container} as an {@link IItemHandler} for automation.
+ * Insertions use {@code insertSlots}, extractions use {@code extractSlots}, and
+ * {@code swallowSlots} are consumed by the container on insertion.
  */
 public final class MachineItemHandler implements IItemHandler {
     private final Container container;
@@ -30,11 +18,11 @@ public final class MachineItemHandler implements IItemHandler {
     private final int[] slotLimits;
 
     /**
-     * @param container     the machine container (slot count is read once)
-     * @param insertSlots   slot ids that accept insertions
-     * @param extractSlots  slot ids that can be extracted from
-     * @param swallowSlots  insertable slot ids whose contents are consumed on insertion
-     * @param slotLimits    max stack size per slot (missing/&lt;=0 entries fall back to the container max)
+     * @param container machine container
+     * @param insertSlots insertable slot ids
+     * @param extractSlots extractable slot ids
+     * @param swallowSlots insert slots consumed on insertion
+     * @param slotLimits per-slot stack limits; missing or non-positive entries use the container max
      */
     public MachineItemHandler(Container container, int[] insertSlots, int[] extractSlots, int[] swallowSlots, int[] slotLimits) {
         this.container = container;
@@ -76,7 +64,7 @@ public final class MachineItemHandler implements IItemHandler {
         if (!validSlot(slot)) {
             return ItemStack.EMPTY;
         }
-        // Never expose the live container stack (IItemHandler contract: callers must not modify it).
+        // Callers must not modify the live container stack.
         return container.getItem(slot).copy();
     }
 
@@ -91,7 +79,7 @@ public final class MachineItemHandler implements IItemHandler {
                 return stack;
             }
             if (!simulate) {
-                // Let the container's own setItem() consume the stack (progress accumulation).
+                // Let the container consume swallowed items.
                 container.setItem(slot, stack.copy());
                 container.setChanged();
             }
@@ -122,10 +110,7 @@ public final class MachineItemHandler implements IItemHandler {
         return remainder;
     }
 
-    /**
-     * Largest stack count in {@code [1, limit]} that {@link Container#canPlaceItem(int, ItemStack)}
-     * accepts for this item in this slot (e.g. catalyst slots accept at most 1), or 0 if none.
-     */
+    /** Largest stack size up to the limit accepted by Container#canPlaceItem, or 0. */
     private int maxAcceptedCount(int slot, ItemStack stack, int limit) {
         for (int count = limit; count >= 1; count--) {
             if (container.canPlaceItem(slot, stack.copyWithCount(count))) {
@@ -172,8 +157,7 @@ public final class MachineItemHandler implements IItemHandler {
         if (container.canPlaceItem(slot, stack)) {
             return true;
         }
-        // Some slots (e.g. a 1-item catalyst slot) only accept single-item stacks; the item
-        // itself is still valid, it just gets inserted one at a time.
+        // Single-item slots still accept their item, one at a time.
         return stack.getCount() > 1 && container.canPlaceItem(slot, stack.copyWithCount(1));
     }
 }

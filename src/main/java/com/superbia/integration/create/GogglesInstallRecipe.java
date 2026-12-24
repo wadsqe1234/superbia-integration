@@ -21,12 +21,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/**
- * Crafting table recipe: an artificial bedrock helmet (without goggles) plus Create's
- * Engineer's Goggles (shapeless) -> the same helmet stack with the goggles component added.
- * All other components of the helmet (enchantments, damage, custom name, ...) are copied
- * from the input stack, so installing the goggles never resets them.
- */
+/** Installs Create's Engineer's Goggles on an Artificial Bedrock Helmet, preserving helmet data. */
 public class GogglesInstallRecipe implements CraftingRecipe {
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, SuperbiaIntegration.MODID);
@@ -74,8 +69,7 @@ public class GogglesInstallRecipe implements CraftingRecipe {
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         for (ItemStack stack : input.items()) {
             if (stack.is(SuperbiaItems.ARTIFICIAL_BEDROCK_HELMET.get()) && !CreateGoggles.isInstalled(stack)) {
-                // Copy the input helmet stack so all components (enchantments, damage, name,
-                // attribute modifiers, ...) stay intact; then mark the goggles installed.
+// Copy the helmet, then mark the goggles installed.
                 ItemStack result = stack.copy();
                 result.setCount(1);
                 result.set(CreateGoggles.GOGGLES_INSTALLED.get(), true);

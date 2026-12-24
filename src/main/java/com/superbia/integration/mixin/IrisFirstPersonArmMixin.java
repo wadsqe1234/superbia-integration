@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** 第一人称左右手臂及其袖子的烘焙星幕回退（与核心 MixinArmRenderer 的触发条件一致）。 */
+/** Draws the baked star veil on first-person arms and sleeves. */
 @Mixin(PlayerRenderer.class)
 public abstract class IrisFirstPersonArmMixin {
     @Inject(method = "renderRightHand", at = @At("TAIL"))

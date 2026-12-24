@@ -11,10 +11,7 @@ import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 
-/**
- * Portable reader source backed by the player's equipped Curios inventory. All methods are
- * invoked by the core on the server thread with a server player.
- */
+/** Portable reader source backed by the player's equipped Curios inventory (server thread). */
 final class CuriosReaderSource implements PortableReaderSource {
     static final CuriosReaderSource INSTANCE = new CuriosReaderSource();
 

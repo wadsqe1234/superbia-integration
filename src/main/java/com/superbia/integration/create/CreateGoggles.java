@@ -22,14 +22,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/**
- * Engineer's Goggles compatibility for the two Superbia helmets.
- *
- * <p>Data that must exist even without Create loaded (the stack component and the
- * extraction recipe serializer) is registered through {@link #registerData(IEventBus)}.
- * The Create-only hook (adding the wearing predicate to Create's {@code GogglesItem}) is
- * called from {@code CreateIntegration} only when Create is present and supported.</p>
- */
+/** Engineer's Goggles compatibility for Superbia helmets. */
 public final class CreateGoggles {
     /** Create's Engineer's Goggles item id. */
     public static final ResourceLocation GOGGLES_ID =
@@ -38,7 +31,7 @@ public final class CreateGoggles {
     public static final DeferredRegister<DataComponentType<?>> COMPONENTS =
             DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, SuperbiaIntegration.MODID);
 
-    /** Present (and true) on an artificial bedrock helmet that has Engineer's Goggles installed. */
+    /** Marks an Artificial Bedrock Helmet with installed goggles. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> GOGGLES_INSTALLED =
             COMPONENTS.register("goggles_installed", () -> DataComponentType.<Boolean>builder()
                     .persistent(Codec.BOOL)
@@ -55,17 +48,13 @@ public final class CreateGoggles {
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, CreateGoggles::onTooltip);
     }
 
-    /** True when the stack is an artificial bedrock helmet with goggles installed. */
+    /** True for an Artificial Bedrock Helmet with the goggles component. */
     public static boolean isInstalled(ItemStack stack) {
         return stack.is(SuperbiaItems.ARTIFICIAL_BEDROCK_HELMET.get())
                 && Boolean.TRUE.equals(stack.get(GOGGLES_INSTALLED.get()));
     }
 
-    /**
-     * Goggles wearing check for Create's {@code GogglesItem.addIsWearingPredicate}: the
-     * Superbia helmet always counts, the artificial bedrock helmet only once goggles are
-     * installed.
-     */
+    /** Goggles predicate: Superbia helmet always counts; bedrock helmet only when installed. */
     public static boolean hasGoggles(Player player) {
         if (!IntegrationConfig.createEnabled()) {
             return false;
@@ -82,7 +71,7 @@ public final class CreateGoggles {
         if (goggles == null) {
             return;
         }
-        // Use Create's own item name translation (no locally invented translation).
+        // Use Create's own item name.
         Component line = Component.translatable(goggles.getDescriptionId()).withStyle(ChatFormatting.GOLD);
         List<Component> tooltip = event.getToolTip();
         tooltip.add(Math.min(1, tooltip.size()), line);

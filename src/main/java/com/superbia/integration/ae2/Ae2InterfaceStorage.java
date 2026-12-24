@@ -21,15 +21,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * AE2 storage view of one Black Hole Interface. Every operation resolves the interface's
- * current active binding through {@link StorageApi#interfaceBinding} and uses the binding
- * player ({@code actorId}) as the channel actor, so channel access rules are inherited from
- * the binding player. Items are read and written directly on the bound channel ledger in
- * {@code long} amounts; the interface's 27-slot buffer, transfer mode and filters are not used.
- *
- * <p>The available-stacks snapshot is rebuilt only when the bound channel, actor or ledger
- * revision changes. Successful real inserts/extracts update the snapshot incrementally. All
- * methods are expected on the server thread; if called elsewhere they fail safe (empty/zero).</p>
+ * ME storage view of one bound Black Hole Interface.
+ * Reads and writes the bound channel ledger directly in long amounts, bypassing the
+ * interface's buffer, transfer mode and filters. Server thread only; off-thread calls fail safe.
  */
 final class Ae2InterfaceStorage implements MEStorage {
     private final ServerLevel level;
@@ -59,7 +53,7 @@ final class Ae2InterfaceStorage implements MEStorage {
                                 channel.get().name());
                     }
                 } catch (RuntimeException | LinkageError ignored) {
-                    // Fall through to the unbound/ unavailable label.
+                    // Unbound or unavailable.
                 }
             }
         }
@@ -144,7 +138,7 @@ final class Ae2InterfaceStorage implements MEStorage {
         return moved;
     }
 
-    /** Active binding of the interface, or empty when unbound, removed, revoked or off-thread. */
+    /** Current interface binding, or empty when unavailable. */
     private Optional<StorageInterfaceBinding> currentBinding() {
         MinecraftServer server = level.getServer();
         if (server == null || !server.isSameThread()) {
@@ -157,10 +151,7 @@ final class Ae2InterfaceStorage implements MEStorage {
         }
     }
 
-    /**
-     * Resolves the current binding and keeps the cached snapshot in sync with the channel
-     * ledger revision. Returns the active binding, or {@code null} when unavailable.
-     */
+    /** Returns the current binding, rebuilding the snapshot when the ledger revision changed. */
     private StorageInterfaceBinding refreshIfNeeded() {
         Optional<StorageInterfaceBinding> current = currentBinding();
         if (current.isEmpty()) {
@@ -221,11 +212,7 @@ final class Ae2InterfaceStorage implements MEStorage {
         }
     }
 
-    /**
-     * After a real mutation through this adapter the snapshot already reflects our own delta;
-     * adopt the new ledger revision so the next read does not trigger a full rebuild. If the
-     * binding changed in the meantime, drop the snapshot so it is rebuilt on the next read.
-     */
+    /** Adopts the new ledger revision after a local change, or invalidates the snapshot if the binding changed. */
     private void syncRevisionAfterMutation() {
         if (!snapshotValid) {
             return;

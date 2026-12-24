@@ -10,10 +10,7 @@ import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
 
-/**
- * Handle to one portable reader equipped in a Curios slot of a specific player. Binding
- * changes are written back through {@code setStackInSlot} so Curios persists and syncs them.
- */
+/** Handle to a portable reader in one Curios slot; updates are written back through {@code setStackInSlot}. */
 final class CuriosReaderHandle implements PortableReaderHandle {
     private final Player owner;
     private final String identifier;

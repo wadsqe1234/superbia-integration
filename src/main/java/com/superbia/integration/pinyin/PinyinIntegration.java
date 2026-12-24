@@ -4,15 +4,11 @@ import com.superbia.api.storage.StorageSearchApi;
 import com.superbia.integration.IntegrationConfig;
 import com.superbia.integration.common.IntegrationLog;
 
-/**
- * Client-side glue: loads the bundled dictionary and registers the pinyin search provider
- * with Superbia's storage search extension point. Only called from the mod constructor when
- * running on the physical client.
- */
+/** Loads the pinyin dictionary and registers the search provider on the physical client. */
 public final class PinyinIntegration {
     /** Provider id registered with {@link StorageSearchApi}. */
     public static final String PROVIDER_ID = "superbia_integration:pinyin";
-    /** Lower priorities are queried first; order does not affect the OR result. */
+    /** Provider priority; lower values are queried first. */
     public static final int PRIORITY = 100;
 
     private PinyinIntegration() {

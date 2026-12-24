@@ -13,9 +13,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 
-/**
- * Mod entry point. Always loaded; never references any target mod type.
- */
+/** Mod entry point; shared code must not reference target-mod classes. */
 @Mod(SuperbiaIntegration.MODID)
 public class SuperbiaIntegration {
     public static final String MODID = "superbia_integration";

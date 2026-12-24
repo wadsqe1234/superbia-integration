@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.HashMap;
 import java.util.Map;
 
-/** 烘焙回退资源与原版（Iris 可正常处理）渲染类型。所有资源位于附属命名空间。 */
+/** Baked fallback textures and their vanilla render types. */
 public final class IrisFallbackTypes {
     private IrisFallbackTypes() {}
 
@@ -22,18 +22,17 @@ public final class IrisFallbackTypes {
     public static final ResourceLocation ARMOR_OUTER_TEX = tex("textures/iris_fallback/cosmic/armor/star_cells_outer.png");
     public static final ResourceLocation ARMOR_INNER_TEX = tex("textures/iris_fallback/cosmic/armor/star_cells_inner.png");
 
-    /** 烟雾：普通半透明混合、柔光烟团（灰度图集 × 顶点色）。 */
+    /** Smoke flipbook: alpha-blended, tinted by vertex color. */
     public static final RenderType SMOKE_TYPE = RenderType.entityTranslucent(SMOKE_TEX);
-    /** 辉光：发光半透明，保留烘焙高亮并乘顶点色。 */
+    /** Glow flipbook: emissive translucent, tinted by vertex color. */
     public static final RenderType GLOW_TYPE = RenderType.entityTranslucentEmissive(GLOW_TEX);
-    /** 护盾主壳：烘焙彩色晶格。 */
-    // 不用 entityTranslucentEmissive：MakeUp 等光影把该渲染类型标为 isEmissiveEntity 并强推 bloom，会把整个护盾炸成白球
+    /** Shield surface: plain entityTranslucent, avoiding MakeUp's emissive bloom. */
     public static final RenderType SHIELD_TYPE = RenderType.entityTranslucent(SHIELD_TEX);
     public static final RenderType ARMOR_OUTER_TYPE = RenderType.entityTranslucentEmissive(ARMOR_OUTER_TEX);
     public static final RenderType ARMOR_INNER_TYPE = RenderType.entityTranslucentEmissive(ARMOR_INNER_TEX);
     public static final RenderType WINGS_TYPE = RenderType.entityTranslucentEmissive(WINGS_TEX);
 
-    /** 物品动态星空序列：沿用 2.1.5 旧资源（8 个工具/材料 48 帧@50ms）+ 同风格派生的 4 件盔甲图标（16 帧@200ms）。 */
+    /** Item star overlay: 48 frames at 50 ms, or 16 frames at 200 ms for armor icons. */
     public record Overlay(RenderType type, int frames, long frameMs) {}
 
     private static final Map<String, Overlay> ITEM_OVERLAYS = new HashMap<>();
@@ -55,7 +54,7 @@ public final class IrisFallbackTypes {
         return ITEM_OVERLAYS.get(key);
     }
 
-    /** 旧版星幕：16 张 256×256 动态星图 @200ms（全身皮肤 / 第一人称双臂与袖子共用）。 */
+    /** Legacy 16-frame star veil at 200 ms, shared by the full-set veil and first-person arms. */
     private static final RenderType[] ARMOR_STARS = new RenderType[16];
 
     static {

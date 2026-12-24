@@ -2,13 +2,7 @@ package com.superbia.integration;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/**
- * Common config ({@code config/superbia_integration-common.toml}).
- *
- * <p>Values must only be read at runtime (event callbacks, providers, item methods),
- * never during construction/registration: the config file is loaded after mod
- * construction (see {@code CommonModLoader.begin()}).</p>
- */
+/** Common config; values must only be read at runtime, not during mod construction. */
 public final class IntegrationConfig {
     private IntegrationConfig() {
     }
@@ -76,7 +70,7 @@ public final class IntegrationConfig {
         SPEC = builder.build();
     }
 
-    // ---- Runtime getters ----
+    // Runtime getters
 
     public static boolean projecteEnabled() {
         return PROJECTE_ENABLED.get();

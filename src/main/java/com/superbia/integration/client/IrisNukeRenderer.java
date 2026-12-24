@@ -17,8 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Iris 光影包启用时的湮灭弹世界空间回退渲染（附属实现，不改核心）。
- * 造型/层/时序与核心 NukeClientEffects.renderCloud 一致；公告板改为原版半透明/发光渲染类型 + 8 帧烘焙翻转书。
+ * Renders the baked annihilation-cloud fallback (8-frame smoke/glow flipbooks)
+ * from the core's blast state.
  */
 public final class IrisNukeRenderer {
     private IrisNukeRenderer() {}
@@ -114,7 +114,7 @@ public final class IrisNukeRenderer {
         float capR = 12.0F + 52.0F * smooth(Mth.clamp(t / 4.0F, 0.0F, 1.0F));
         double bx = b.x, by = b.y, bz = b.z;
 
-        // ① 白炽核心 + 吸积盘（发光层，早期出现）
+        // Incandescent core and accretion disk (glow).
         float fireFade = 1.0F - Mth.clamp((t - 2.2F) / 3.8F, 0.0F, 1.0F);
         if (glowPass && fireFade > 0.01F) {
             float diskT = smooth(Mth.clamp(t / 1.8F, 0.0F, 1.0F));
@@ -147,7 +147,7 @@ public final class IrisNukeRenderer {
             }
         }
 
-        // ② 双螺旋上升烟柱（烟雾层：底部紫电浆 → 顶部冷钢蓝星云）
+        // Twin rising smoke columns (smoke).
         float stemTop = capY - 12.0F;
         if (!glowPass && t > 0.3F && stemTop > 4.0F) {
             float stemAppear = smooth(Mth.clamp((t - 0.3F) / 2.0F, 0.0F, 1.0F));
@@ -169,7 +169,7 @@ public final class IrisNukeRenderer {
             }
         }
 
-        // ③ 顶盖旋涡星云（两条对数旋臂）+ 中心吸积眼
+        // Vortex cap and accretion eye.
         if (t > 0.7F) {
             float capAppear = smooth(Mth.clamp((t - 0.7F) / 1.8F, 0.0F, 1.0F));
             if (!glowPass) {
@@ -206,7 +206,7 @@ public final class IrisNukeRenderer {
             }
         }
 
-        // ④ 沿旋臂飞散的等离子星屑（发光层）
+        // Plasma sparks along the arms (glow).
         if (glowPass && t > 0.35F && t < 9.5F) {
             float sparkFade = fadeOut * (1.0F - Mth.clamp((t - 7.2F) / 2.3F, 0.0F, 1.0F));
             for (int i = 0; i < 34; i++) {
@@ -224,7 +224,7 @@ public final class IrisNukeRenderer {
             }
         }
 
-        // ⑤ 贴地冷钢蓝星尘环（烟雾层）
+        // Ground stardust ring (smoke).
         float ringLife = 1.0F - Mth.clamp((t - 1.8F) / 6.5F, 0.0F, 1.0F);
         if (!glowPass && t > 0.15F && ringLife > 0.01F) {
             float ringT = smooth(Mth.clamp((t - 0.15F) / 4.0F, 0.0F, 1.0F));
@@ -243,7 +243,7 @@ public final class IrisNukeRenderer {
             }
         }
 
-        // ⑥ 五圈错开扩散的细密同心冲击波（发光层：越外圈越细越淡）
+        // Staggered concentric shockwaves (glow).
         if (glowPass && t > 0.10F && t < 3.0F) {
             int seg = 36;
             for (int ring = 0; ring < 3; ring++) {
@@ -291,7 +291,7 @@ public final class IrisNukeRenderer {
         float[] cy = {-1.0F, -1.0F, 1.0F, 1.0F};
         float[] uu = {u0, u0 + ts, u0 + ts, u0};
         float[] vv = {v0 + ts, v0 + ts, v0, v0};
-        // 烘焙翻转书：8 帧纵向堆叠；旧图块 v（0..1）映射为 (frame + v)/8
+        // Flipbook layout: vNew = (frame + vOld) / 8.
         int frame = (int) ((System.currentTimeMillis() / 100L) % 8L);
         pose.pushPose();
         pose.translate(worldX - cam.x, worldY - cam.y, worldZ - cam.z);

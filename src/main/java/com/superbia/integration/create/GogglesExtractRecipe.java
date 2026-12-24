@@ -20,11 +20,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/**
- * Crafting table recipe: an artificial bedrock helmet with Engineer's Goggles installed,
- * placed alone in the crafting grid, yields the plain helmet and returns the goggles item
- * to the grid (via {@link #getRemainingItems(CraftingInput)}).
- */
+/** Removes installed Engineer's Goggles from an Artificial Bedrock Helmet and returns the goggles. */
 public class GogglesExtractRecipe implements CraftingRecipe {
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, SuperbiaIntegration.MODID);
@@ -58,8 +54,7 @@ public class GogglesExtractRecipe implements CraftingRecipe {
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         for (ItemStack stack : input.items()) {
             if (CreateGoggles.isInstalled(stack)) {
-                // Copy the input helmet stack so enchantments, damage, name, ... stay intact,
-                // then remove only the goggles component.
+// Copy the helmet, then remove only the goggles component.
                 ItemStack result = stack.copy();
                 result.setCount(1);
                 result.remove(CreateGoggles.GOGGLES_INSTALLED.get());

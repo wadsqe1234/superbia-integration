@@ -10,11 +10,7 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-/**
- * Data-pack condition that passes only when the named optional integration is present
- * and its installed version is supported by this add-on. Mirrors the runtime check in
- * {@link Integrations}.
- */
+/** Data-pack condition that passes when the named optional mod is loaded. */
 public record IntegrationSupportedCondition(String modId) implements ICondition {
     public static final MapCodec<IntegrationSupportedCondition> CODEC = RecordCodecBuilder.mapCodec(inst ->
             inst.group(Codec.STRING.fieldOf("modid").forGetter(IntegrationSupportedCondition::modId))

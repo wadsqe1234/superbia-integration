@@ -6,9 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.superbia.integration.common.IntegrationLog;
 import org.junit.jupiter.api.Test;
 
-/**
- * Skeleton smoke test (B stage). Feature tests belong to C.
- */
+/** Basic smoke test. */
 class SkeletonTest {
     @Test
     void skeletonIdentityIsWired() {
