@@ -1,0 +1,9 @@
+{
+  "type": "superbia_integration:goggles_extract",
+  "neoforge:conditions": [
+    {
+      "type": "superbia_integration:integration_supported",
+      "modid": "create"
+    }
+  ]
+}

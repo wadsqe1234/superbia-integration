@@ -1,0 +1,13 @@
+{
+  "guide.superbia.integration_projecte.title": "ProjectE Integration",
+  "guide.superbia.integration_projecte.text": "While ProjectE is installed, EMC values for Superbia items are calculated as follows:\n- Items made in the Precision Matter Crafting Table get EMC calculated from their recipe ingredients.\n- Each core produced by the Origin Analyst is worth the configured number of matching vanilla materials plus one Tiny Artificial Black Hole.\n- The Tiny Artificial Black Hole produced by the Matter Compressor is worth the configured number of items per output.\n- Artificial Dark Matter has a fixed value of 2,048.",
+  "guide.superbia.integration_create.title": "Create Integration",
+  "guide.superbia.integration_create.text": "While Create is installed, Superbia machines can be automated with Create logistics:\n- Funnels, chutes and mechanical arms can insert into and extract from the Dark Matter Laboratory, Matter Compressor and Origin Analyst.\n- The Helm of Vain Delusion comes with the Engineer's Goggles ability. Combine an Artificial Bedrock Helmet with Engineer's Goggles (shapeless) to install them; the helmet then shows the goggle overlay and a golden Engineer's Goggles tooltip. Place the helmet alone in a crafting table to take the goggles out again.",
+  "guide.superbia.integration_create.tips": "The goggles installation recipe only exists while Create is installed.",
+  "gui.superbia_integration.ae2.interface_storage": "Black Hole Storage: %s",
+  "gui.superbia_integration.ae2.interface_storage.unbound": "Black Hole Interface (unbound)",
+  "guide.superbia.integration_ae2.title": "AE2 Integration: Storage Bus",
+  "guide.superbia.integration_ae2.text": "While Applied Energistics 2 is installed, an AE2 ME Storage Bus attached to a Superbia Black Hole Interface bound to a storage channel can read and write that channel's items directly. Access follows the player who bound the interface; an unbound interface or an invalid binding is unavailable.",
+  "guide.superbia.integration_iris.title": "Iris Shader Fallback Rendering",
+  "guide.superbia.integration_iris.text": "While Iris is installed and a shader pack is active, Superbia's custom shader effects cannot be drawn by the pack. The add-on detects this on the client and switches to baked fallback layers; gameplay, damage and timing are unchanged."
+}

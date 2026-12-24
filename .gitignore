@@ -1,0 +1,29 @@
+# Build output
+build/
+.gradle/
+out/
+
+# Local dev runs
+run*/
+run-*/
+
+# Local target mod jars (never committed, never packaged)
+libs/*.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.eclipse/
+.settings/
+.classpath
+.project
+
+# Harness / scratch
+.mcdev/
+
+# OS
+Thumbs.db
+.DS_Store

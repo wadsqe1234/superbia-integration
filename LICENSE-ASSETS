@@ -1,0 +1,51 @@
+# Superbia Integration — Art & Asset License
+
+The source code is licensed under MIT (see LICENSE).
+
+This file covers the **art, textures, UI graphics, models and icon** shipped with
+Superbia Integration (everything under `src/main/resources/assets/`), which are **not**
+covered by the MIT license that applies to the source code.
+
+The 1.0.0 release ships no custom art or asset files (`src/main/resources/` contains only
+the mod metadata). This license applies to any visual assets added in future releases.
+
+## 1. Original assets — CC BY 4.0
+
+Visual assets **created for Superbia Integration** (textures, GUI graphics, models, the
+mod icon and other visual assets) are licensed under:
+
+**Creative Commons Attribution 4.0 International (CC BY 4.0)**
+<https://creativecommons.org/licenses/by/4.0/>
+
+You may copy, redistribute, remix and build upon them — including inside modpacks,
+resource packs and videos — as long as you give reasonable credit to Superbia Integration
+(a link to the project page is enough) and indicate if changes were made.
+
+## 2. Assets derived from Minecraft or other mods — their terms apply
+
+If an asset is derived from vanilla Minecraft textures, those base textures remain the
+property of Mojang / Microsoft and are used under the terms that allow mods to work with
+the game's own assets. If an asset is derived from another mod's assets, that mod's
+license applies to the derived parts.
+
+Therefore:
+
+* we claim **no ownership** over the underlying vanilla-derived parts;
+* the CC BY 4.0 grant above applies only to the modifications we made;
+* do not extract derived textures for use **outside** of Minecraft.
+
+## 3. What you may NOT do
+
+* Sell the assets as a standalone product.
+* Re-upload the mod's assets as your own mod's assets while claiming authorship.
+* Use the assets in a way that suggests this project is affiliated with or endorsed by
+  Mojang, Microsoft, CurseForge, Modrinth or their respective projects.
+
+## 4. Credits
+
+* Vanilla Minecraft textures: © Mojang Studios / Microsoft — used under the terms that
+  permit mods to use the game's assets.
+* Original Superbia Integration assets: © 2026 wadsqe1234.
+
+If you are unsure whether a specific file is original or derived, ask first — we will
+answer with the exact provenance of that file.

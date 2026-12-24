@@ -1,0 +1,157 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.144'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    // Core is compiled against its published API artifact (com.superbia.api only).
+    compileOnly "com.superbia:superbia:3.0.0"
+    // Local target mod jars: compile-time only. Never packaged into the output jar.
+    compileOnly files(
+            'libs/ProjectE-1.21.1-PE1.1.0.jar',
+            'libs/create-1.21.1-6.0.10.jar',
+            'libs/appliedenergistics2-19.2.20.jar',
+            'libs/curios-neoforge-9.6.1-1.21.1.jar'
+    )
+    // Superbia is required in every dev run. ModDevGradle (MC <= 1.21.8) loads mod jars
+    // found on the run classpath. ProjectE / Create / AE2 / Curios are supplied per run directory in mods/.
+    runtimeOnly files('libs/superbia-3.0.0.jar')
+
+    // Skeleton test stub (B stage).
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+    // Pure-JDK API tests (StorageSearchApi has no Minecraft dependencies).
+    testImplementation("com.superbia:superbia:3.0.0") { transitive = false }
+}
+
+neoForge {
+    version = project.neo_version
+    runs {
+        // Default dev client (also the panel's test client target): Superbia + this mod
+        // + ProjectE + Create + AE2 (syncTargetMods fills run/mods).
+        client {
+            client()
+            gameDirectory = file('run')
+        }
+        // Second full client run directory (Superbia + this mod + ProjectE + Create + AE2).
+        clientAll {
+            client()
+            gameDirectory = file('run-all')
+        }
+        server {
+            server()
+            gameDirectory = file('run-server')
+            programArgument '--nogui'
+        }
+        serverAll {
+            server()
+            gameDirectory = file('run-server-all')
+            programArgument '--nogui'
+        }
+        serverPE {
+            server()
+            gameDirectory = file('run-server-pe')
+            programArgument '--nogui'
+        }
+        serverCreate {
+            server()
+            gameDirectory = file('run-server-create')
+            programArgument '--nogui'
+        }
+        serverAe2 {
+            server()
+            gameDirectory = file('run-server-ae2')
+            programArgument '--nogui'
+        }
+        serverCurios {
+            server()
+            gameDirectory = file('run-server-curios')
+            programArgument '--nogui'
+        }
+        // No data run: all data files are hand-written (no generated resource source set).
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// Only expand placeholders in neoforge.mods.toml (avoid expanding any other resource).
+processResources {
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand project.properties
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Copy the target mod jars from libs/ into the per-scenario run directories.
+tasks.register('syncTargetMods') {
+    description = 'Copy ProjectE / Create / AE2 jars from libs/ into scenario run directories'
+    group = 'superbia'
+    doLast {
+        def projecte = file('libs/ProjectE-1.21.1-PE1.1.0.jar')
+        def create = file('libs/create-1.21.1-6.0.10.jar')
+        def ae2 = file('libs/appliedenergistics2-19.2.20.jar')
+        def guideme = file('libs/guideme-21.1.22.jar')
+        def curios = file('libs/curios-neoforge-9.6.1-1.21.1.jar')
+        def scenarios = [
+                'run'              : [projecte, create, ae2, guideme, curios],
+                'run-all'          : [projecte, create, ae2, guideme, curios],
+                'run-server-all'   : [projecte, create, ae2, guideme, curios],
+                'run-server-pe'    : [projecte],
+                'run-server-create': [create],
+                'run-server-ae2'   : [ae2, guideme],
+                'run-server-curios': [curios]
+        ]
+        scenarios.each { dir, jars ->
+            def dest = file("${dir}/mods")
+            dest.mkdirs()
+            jars.each { jar ->
+                if (!jar.isFile()) {
+                    throw new GradleException("syncTargetMods: missing ${jar}")
+                }
+                copy {
+                    from jar
+                    into dest
+                }
+            }
+            logger.lifecycle("[syncTargetMods] -> ${dest}: ${jars.collect { it.name }.join(', ')}")
+        }
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+                "Specification-Title"     : mod_id,
+                "Specification-Vendor"    : mod_authors,
+                "Specification-Version"   : "1",
+                "Implementation-Title"    : project.name,
+                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Vendor"   : mod_authors,
+                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
