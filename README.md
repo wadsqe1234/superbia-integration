@@ -45,7 +45,7 @@ Install Superbia and any optional mods you want, then put `superbia_integration-
 - Bundles a Han pinyin table from mozillazg/pinyin-data (MIT), no extra mod dependency.
 
 ### Guide entries
-- Adds Intro guide entries for ProjectE, Create, AE2 and Iris when the corresponding mod is installed.
+- Every integration or compatibility project has a corresponding guide entry in the Intro category when its mod is installed.
 - Texts are provided in `en_us` and `zh_cn`.
 
 ## Configuration
