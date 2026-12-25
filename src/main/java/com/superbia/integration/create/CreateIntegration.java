@@ -19,7 +19,7 @@ public final class CreateIntegration {
         try {
             CreateGogglesHook.register();
         } catch (Throwable t) {
-            IntegrationLog.warn("create goggles hook unavailable: {}", t);
+            IntegrationLog.warn("create goggles hook unavailable", t);
         }
 
         // Log on common setup, when config values are available.

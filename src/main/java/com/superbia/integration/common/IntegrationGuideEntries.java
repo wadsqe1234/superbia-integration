@@ -13,6 +13,7 @@ public final class IntegrationGuideEntries {
     public static final String CREATE_ENTRY_ID = "integration_create";
     public static final String AE2_ENTRY_ID = "integration_ae2";
     public static final String IRIS_ENTRY_ID = "integration_iris";
+    public static final String MEKANISM_ENTRY_ID = "integration_mekanism";
 
     private IntegrationGuideEntries() {
     }
@@ -22,6 +23,7 @@ public final class IntegrationGuideEntries {
         boolean create = false;
         boolean ae2 = false;
         boolean iris = false;
+        boolean mekanism = false;
         if (Integrations.isIntegrationSupported("projecte")) {
             projecte = GuideApi.register(projecteEntry());
         }
@@ -34,8 +36,11 @@ public final class IntegrationGuideEntries {
         if (Integrations.isIntegrationSupported("iris")) {
             iris = GuideApi.register(irisEntry());
         }
-        IntegrationLog.info("guide entries registered to core API (projecte={}, create={}, ae2={}, iris={})",
-                projecte, create, ae2, iris);
+        if (Integrations.isIntegrationSupported("mekanism")) {
+            mekanism = GuideApi.register(mekanismEntry());
+        }
+        IntegrationLog.info("guide entries registered to core API (projecte={}, create={}, ae2={}, iris={}, mekanism={})",
+                projecte, create, ae2, iris, mekanism);
     }
 
     private static GuideEntry projecteEntry() {
@@ -121,6 +126,25 @@ public final class IntegrationGuideEntries {
                 List.of(),
                 List.of(),
                 List.of("iris", "shader", "shaders", "shaderpack", "光影", "光影包", "回退"),
+                ""
+        );
+    }
+
+    private static GuideEntry mekanismEntry() {
+        return new GuideEntry(
+                MEKANISM_ENTRY_ID,
+                GuideCategory.INTRO,
+                6,
+                id("superbia", "superbia_chestplate"),
+                List.of(
+                        id("superbia", "superbia_helmet"),
+                        id("superbia", "superbia_chestplate"),
+                        id("superbia", "superbia_leggings"),
+                        id("superbia", "superbia_boots")
+                ),
+                List.of(),
+                List.of(),
+                List.of("mekanism", "radiation", "rad", "辐射", "辐射防护"),
                 ""
         );
     }

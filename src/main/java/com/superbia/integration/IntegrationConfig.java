@@ -18,52 +18,59 @@ public final class IntegrationConfig {
     public static final ModConfigSpec.BooleanValue AE2_STORAGE_BUS_BRIDGE;
     public static final ModConfigSpec.BooleanValue CURIOS_ENABLED;
     public static final ModConfigSpec.BooleanValue IRIS_FALLBACK_ENABLED;
+    public static final ModConfigSpec.BooleanValue MEKANISM_ENABLED;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
         builder.comment("ProjectE integration").push("projecte");
         PROJECTE_ENABLED = builder
-                .comment("Master switch for runtime ProjectE integration hooks (EMC values and EMC remap diagnostics) (default true)")
+                .comment("Enable ProjectE hooks (EMC values and remap diagnostics).")
                 .define("enabled", true);
         PROJECTE_EMC_VALUES = builder
-                .comment("Write fixed EMC values for Superbia items via the EMC mapper (default true)")
+                .comment("Contribute Superbia EMC mappings.")
                 .define("emc_values", true);
         builder.pop();
 
         builder.comment("Create integration").push("create");
         CREATE_ENABLED = builder
-                .comment("Master switch for runtime Create integration hooks (default true)")
+                .comment("Enable Create hooks (automation and goggles).")
                 .define("enabled", true);
         CREATE_AUTOMATION_BRIDGE = builder
-                .comment("Expose the NeoForge ItemHandler capability on Superbia machines for Create logistics (default true)")
+                .comment("Expose machine ItemHandler capability for Create logistics.")
                 .define("automation_bridge", true);
         builder.pop();
 
         builder.comment("AE2 integration").push("ae2");
         AE2_ENABLED = builder
-                .comment("Master switch for runtime AE2 integration hooks (default true)")
+                .comment("Enable AE2 hooks.")
                 .define("enabled", true);
         AE2_STORAGE_BUS_BRIDGE = builder
-                .comment("Expose the bound channel of a Black Hole Interface as an AE2 storage bus target for direct read/write access (default true)")
+                .comment("Expose bound Black Hole Interface channels to AE2 Storage Buses.")
                 .define("storage_bus_bridge", true);
         builder.pop();
 
         builder.comment("Curios integration").push("curios");
         CURIOS_ENABLED = builder
-                .comment("Make the Portable Black Hole Information Reader an equippable curio (any slot) that still opens from the storage hotkey while equipped (default true)")
+                .comment("Allow the Portable Black Hole Reader as a Curio and hotkey reader.")
+                .define("enabled", true);
+        builder.pop();
+
+        builder.comment("Mekanism integration").push("mekanism");
+        MEKANISM_ENABLED = builder
+                .comment("Enable Superbia armor radiation shielding and full-set radiation healing.")
                 .define("enabled", true);
         builder.pop();
 
         builder.comment("Storage search (client-side)").push("search");
         PINYIN_SEARCH_ENABLED = builder
-                .comment("Enable the built-in pinyin search provider for Superbia storage terminals (default true)")
+                .comment("Enable the pinyin search provider for Superbia storage terminals.")
                 .define("pinyin_enabled", true);
         builder.pop();
 
         builder.comment("Iris shader compatibility (client)").push("iris");
         IRIS_FALLBACK_ENABLED = builder
-                .comment("Use baked fallback rendering for Superbia custom shader effects while an Iris shader pack is active (default true)")
+                .comment("Use baked fallback rendering while an Iris shader pack is active.")
                 .define("baked_fallback", true);
         builder.pop();
 
@@ -104,6 +111,9 @@ public final class IntegrationConfig {
         return CURIOS_ENABLED.get();
     }
 
+    public static boolean mekanismEnabled() {
+        return MEKANISM_ENABLED.get();
+    }
 
     public static boolean irisFallbackEnabled() {
         try {

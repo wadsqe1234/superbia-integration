@@ -35,7 +35,6 @@ public abstract class IrisArmorStarMixin {
             if (!StarVeilLayer.wearsFullSet(player) || player.isInvisible()) return;
             SuperbiaArmorLayer self = (SuperbiaArmorLayer) (Object) this;
             EquipmentSlot[] slots = {EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.HEAD};
-            boolean anyOuter = false, anyInner = false;
             for (EquipmentSlot slot : slots) {
                 boolean inner = slot == EquipmentSlot.LEGS;
                 SuperbiaArmorModel model = inner ? this.innerModel : this.outerModel;
@@ -44,11 +43,10 @@ public abstract class IrisArmorStarMixin {
                 RenderType rt = inner ? IrisFallbackTypes.ARMOR_INNER_TYPE : IrisFallbackTypes.ARMOR_OUTER_TYPE;
                 VertexConsumer vc = buffers.getBuffer(rt);
                 model.renderToBuffer(poseStack, vc, packedLight, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
-                if (inner) anyInner = true; else anyOuter = true;
             }
             if (buffers instanceof MultiBufferSource.BufferSource bs) {
-                if (anyInner) bs.endBatch(IrisFallbackTypes.ARMOR_INNER_TYPE);
-                if (anyOuter) bs.endBatch(IrisFallbackTypes.ARMOR_OUTER_TYPE);
+                bs.endBatch(IrisFallbackTypes.ARMOR_INNER_TYPE);
+                bs.endBatch(IrisFallbackTypes.ARMOR_OUTER_TYPE);
             }
         } catch (Throwable ignored) {
         }

@@ -9,5 +9,9 @@
   "guide.superbia.integration_ae2.title": "AE2 联动：存储总线直连",
   "guide.superbia.integration_ae2.text": "安装应用能源2（AE2）后，将 AE2 的 ME 存储总线贴在已绑定存储频道的 Superbia 人造黑洞交互接口上，即可直接读写该频道的物品。访问权限跟随绑定接口的玩家；接口未绑定或绑定已失效时不可用。",
   "guide.superbia.integration_iris.title": "Iris 光影回退渲染",
-  "guide.superbia.integration_iris.text": "安装 Iris 且正在使用光影包时，Superbia 的自定义着色器效果无法由光影包绘制。附属会在客户端检测该状态，并切换到烘焙回退层；玩法、伤害与时序均不变。"
+  "guide.superbia.integration_iris.text": "安装 Iris 且正在使用光影包时，Superbia 的自定义着色器效果无法由光影包绘制。附属会在客户端检测该状态，并切换到烘焙回退层；玩法、伤害与时序均不变。",
+  "guide.superbia.integration_mekanism.title": "Mekanism 辐射防护联动",
+  "guide.superbia.integration_mekanism.text": "穿戴整套Superbia盔甲可以完全免疫辐射效果，同时治愈已有的体内辐射。",
+  "superbia_integration.mapping.superbia_emc_mapper": "Superbia EMC 映射器",
+  "superbia_integration.mapping.pride_crafting_recipe_type_mapper": "Superbia 工作台配方映射"
 }

@@ -22,14 +22,15 @@ repositories {
 }
 
 dependencies {
-    // Core API artifact (com.superbia.api only).
+    // Core artifact: API plus the internal hooks used by mixins and the full-set guard.
     compileOnly "com.superbia:superbia:3.0.0"
     // Target mod jars: compile-time only, never packaged.
     compileOnly files(
             'libs/ProjectE-1.21.1-PE1.1.0.jar',
             'libs/create-1.21.1-6.0.10.jar',
             'libs/appliedenergistics2-19.2.20.jar',
-            'libs/curios-neoforge-9.6.1-1.21.1.jar'
+            'libs/curios-neoforge-9.6.1-1.21.1.jar',
+            'libs/Mekanism-1.21.1-10.7.20.86-api.jar'
     )
     // Superbia is the required runtime mod; other target mods are supplied per run directory.
     runtimeOnly files('libs/superbia-3.0.0.jar')
@@ -105,7 +106,7 @@ test {
 
 // Copy libs/ target jars into each run directory.
 tasks.register('syncTargetMods') {
-    description = 'Copy ProjectE / Create / AE2 jars from libs/ into scenario run directories'
+    description = 'Copy target mod jars from libs/ into scenario run directories'
     group = 'superbia'
     doLast {
         def projecte = file('libs/ProjectE-1.21.1-PE1.1.0.jar')
@@ -113,10 +114,11 @@ tasks.register('syncTargetMods') {
         def ae2 = file('libs/appliedenergistics2-19.2.20.jar')
         def guideme = file('libs/guideme-21.1.22.jar')
         def curios = file('libs/curios-neoforge-9.6.1-1.21.1.jar')
+        def mekanism = file('libs/Mekanism-1.21.1-10.7.20.86.jar')
         def scenarios = [
-                'run'              : [projecte, create, ae2, guideme, curios],
-                'run-all'          : [projecte, create, ae2, guideme, curios],
-                'run-server-all'   : [projecte, create, ae2, guideme, curios],
+                'run'              : [projecte, create, ae2, guideme, curios, mekanism],
+                'run-all'          : [projecte, create, ae2, guideme, curios, mekanism],
+                'run-server-all'   : [projecte, create, ae2, guideme, curios, mekanism],
                 'run-server-pe'    : [projecte],
                 'run-server-create': [create],
                 'run-server-ae2'   : [ae2, guideme],

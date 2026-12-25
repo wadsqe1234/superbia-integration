@@ -69,7 +69,7 @@ public class GogglesInstallRecipe implements CraftingRecipe {
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         for (ItemStack stack : input.items()) {
             if (stack.is(SuperbiaItems.ARTIFICIAL_BEDROCK_HELMET.get()) && !CreateGoggles.isInstalled(stack)) {
-// Copy the helmet, then mark the goggles installed.
+                // Copy the helmet, then mark the goggles installed.
                 ItemStack result = stack.copy();
                 result.setCount(1);
                 result.set(CreateGoggles.GOGGLES_INSTALLED.get(), true);

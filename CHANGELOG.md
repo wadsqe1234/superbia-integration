@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-25
 
 ### Added
 
@@ -9,11 +9,18 @@
 - Applied Energistics 2 integration: ME Storage Bus direct read/write access to a bound Black Hole Interface channel.
 - Curios integration: Portable Black Hole Information Reader equippable in any Curio slot and usable via the storage hotkey while equipped.
 - Iris shader fallback (client): baked fallbacks for the energy shield, annihilation cloud, wings, cosmic items, full-set star veil, first-person arms and armor star cells while a shader pack is active.
-- Guide entries for ProjectE, Create, AE2 and Iris under the Intro category, with English and Simplified Chinese texts.
+- Mekanism integration: Superbia armor provides hazmat-suit radiation shielding per slot (helmet 25%, chestplate 40%, leggings 20%, boots 15%); the full set blocks new radiation exposure, and full-set healing (core `isGuarded`, with its 20-tick grace period and breach-window exception) cures existing internal radiation.
+- Guide entries for ProjectE, Create, AE2, Iris and Mekanism under the Intro category, with English and Simplified Chinese texts. The Mekanism entry summarizes full-set radiation immunity and healing.
 - Client-side pinyin search for storage terminals.
 - Runtime configuration switches for all optional integrations and pinyin search.
 
 ### Changed
 
-- Simplified AE2 and Iris guide texts to short overviews without tip sections.
-- Removed two unused Iris fallback textures (`fx_white.png`, `shield_surface_static.png`) and dead rendering code.
+- Simplified the AE2, Iris and Mekanism guide texts; removed the AE2 and Iris tip sections.
+- Removed two unused Iris fallback textures (`fx_white.png`, `shield_surface_static.png`), dead rendering code and unused Gradle version properties.
+- Shortened and standardized source, configuration and build comments.
+
+### Fixed
+
+- Integration failure and exception logs now attach the throwable without leaving a literal `{}` placeholder.
+- Added missing English and Chinese translation names for the ProjectE EMC mapper and Pride Crafting Table recipe mapper.

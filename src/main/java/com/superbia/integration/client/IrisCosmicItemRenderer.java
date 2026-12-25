@@ -33,7 +33,7 @@ public final class IrisCosmicItemRenderer {
         };
     }
 
-    public static void render(PoseStack poseStack, MultiBufferSource buffers, int packedLight, int packedOverlay,
+    public static void render(PoseStack poseStack, MultiBufferSource buffers, int packedLight,
                               ResourceLocation mask, ItemDisplayContext context) {
         if (!IrisCompat.fallbackActive() || mask == null) return;
         String path = mask.getPath();

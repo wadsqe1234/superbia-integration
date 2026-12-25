@@ -15,7 +15,7 @@ public final class ProjectEIntegration {
         try {
             ProjectEEvents.register();
         } catch (Throwable t) {
-            IntegrationLog.warn("projecte remap diagnostics unavailable: {}", t);
+            IntegrationLog.warn("projecte remap diagnostics unavailable", t);
         }
 
         // SuperbiaEmcMapper is discovered by ProjectE's annotation scan; log after configs load.

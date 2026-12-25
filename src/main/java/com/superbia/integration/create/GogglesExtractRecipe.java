@@ -54,7 +54,7 @@ public class GogglesExtractRecipe implements CraftingRecipe {
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         for (ItemStack stack : input.items()) {
             if (CreateGoggles.isInstalled(stack)) {
-// Copy the helmet, then remove only the goggles component.
+                // Copy the helmet, then remove only the goggles component.
                 ItemStack result = stack.copy();
                 result.setCount(1);
                 result.remove(CreateGoggles.GOGGLES_INSTALLED.get());

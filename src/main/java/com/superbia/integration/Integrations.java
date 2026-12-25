@@ -13,15 +13,15 @@ public final class Integrations {
     }
 
     public static void init(IEventBus modBus) {
-        IntegrationLog.info("detecting integrations: projecte={}, create={}, ae2={}, curios={}, iris={}",
-                present("projecte"), present("create"), present("ae2"), present("curios"), present("iris"));
+        IntegrationLog.info("detecting integrations: projecte={}, create={}, ae2={}, curios={}, iris={}, mekanism={}",
+                present("projecte"), present("create"), present("ae2"), present("curios"), present("iris"), present("mekanism"));
 
         if (present("projecte")) {
             IntegrationLog.info("projecte detected (version {})", installedVersion("projecte"));
             try {
                 com.superbia.integration.projecte.ProjectEIntegration.init(modBus);
             } catch (Throwable t) {
-                IntegrationLog.error("projecte integration failed to start: {}", t);
+                IntegrationLog.error("projecte integration failed to start", t);
             }
         } else {
             IntegrationLog.info("projecte integration skipped (mod projecte not loaded)");
@@ -32,7 +32,7 @@ public final class Integrations {
             try {
                 com.superbia.integration.create.CreateIntegration.init(modBus);
             } catch (Throwable t) {
-                IntegrationLog.error("create integration failed to start: {}", t);
+                IntegrationLog.error("create integration failed to start", t);
             }
         } else {
             IntegrationLog.info("create integration skipped (mod create not loaded)");
@@ -43,7 +43,7 @@ public final class Integrations {
             try {
                 com.superbia.integration.ae2.Ae2Integration.init(modBus);
             } catch (Throwable t) {
-                IntegrationLog.error("ae2 integration failed to start: {}", t);
+                IntegrationLog.error("ae2 integration failed to start", t);
             }
         } else {
             IntegrationLog.info("ae2 integration skipped (mod ae2 not loaded)");
@@ -54,10 +54,21 @@ public final class Integrations {
             try {
                 com.superbia.integration.curios.CuriosIntegration.init(modBus);
             } catch (Throwable t) {
-                IntegrationLog.error("curios integration failed to start: {}", t);
+                IntegrationLog.error("curios integration failed to start", t);
             }
         } else {
             IntegrationLog.info("curios integration skipped (mod curios not loaded)");
+        }
+
+        if (present("mekanism")) {
+            IntegrationLog.info("mekanism detected (version {})", installedVersion("mekanism"));
+            try {
+                com.superbia.integration.mekanism.MekanismRadiationIntegration.init(modBus);
+            } catch (Throwable t) {
+                IntegrationLog.error("mekanism integration failed to start", t);
+            }
+        } else {
+            IntegrationLog.info("mekanism integration skipped (mod mekanism not loaded)");
         }
     }
 
@@ -68,7 +79,7 @@ public final class Integrations {
     /** True when the optional mod with this id is loaded. */
     public static boolean isIntegrationSupported(String modid) {
         return switch (modid) {
-            case "projecte", "create", "ae2", "curios", "iris" -> present(modid);
+            case "projecte", "create", "ae2", "curios", "iris", "mekanism" -> present(modid);
             default -> false;
         };
     }

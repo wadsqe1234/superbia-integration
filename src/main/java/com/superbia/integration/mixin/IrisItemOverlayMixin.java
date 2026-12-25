@@ -24,7 +24,7 @@ public abstract class IrisItemOverlayMixin {
                                                   PoseStack poseStack, MultiBufferSource buffers, int packedLight,
                                                   int packedOverlay, BakedModel model, CallbackInfo ci) {
         try {
-            IrisCosmicItemRenderer.render(poseStack, buffers, packedLight, packedOverlay, this.mask, context);
+                IrisCosmicItemRenderer.render(poseStack, buffers, packedLight, this.mask, context);
         } catch (Throwable ignored) {
         }
     }

@@ -22,7 +22,7 @@ public final class PinyinIntegration {
             IntegrationLog.info("pinyin search provider registered ({} characters, priority {})",
                     matcher.dictionarySize(), PRIORITY);
         } catch (Throwable t) {
-            IntegrationLog.error("pinyin search provider unavailable: {}", t);
+            IntegrationLog.error("pinyin search provider unavailable", t);
         }
     }
 }

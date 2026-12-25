@@ -13,7 +13,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 /**
  * Exposes the ItemHandler capability for the Dark Matter Laboratory, Matter Compressor and
- * Origin Analyst. Cleared channels are skipped at registration; all faces share one handler.
+ * Origin Analyst. Missing block entity types are skipped; all faces share one handler.
  */
 public final class CreateAutomation {
     private static final String SUPERBIA_NAMESPACE = "superbia";

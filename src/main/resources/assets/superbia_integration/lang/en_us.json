@@ -9,5 +9,9 @@
   "guide.superbia.integration_ae2.title": "AE2 Integration: Storage Bus",
   "guide.superbia.integration_ae2.text": "While Applied Energistics 2 is installed, an AE2 ME Storage Bus attached to a Superbia Black Hole Interface bound to a storage channel can read and write that channel's items directly. Access follows the player who bound the interface; an unbound interface or an invalid binding is unavailable.",
   "guide.superbia.integration_iris.title": "Iris Shader Fallback Rendering",
-  "guide.superbia.integration_iris.text": "While Iris is installed and a shader pack is active, Superbia's custom shader effects cannot be drawn by the pack. The add-on detects this on the client and switches to baked fallback layers; gameplay, damage and timing are unchanged."
+  "guide.superbia.integration_iris.text": "While Iris is installed and a shader pack is active, Superbia's custom shader effects cannot be drawn by the pack. The add-on detects this on the client and switches to baked fallback layers; gameplay, damage and timing are unchanged.",
+  "guide.superbia.integration_mekanism.title": "Mekanism Radiation Protection",
+  "guide.superbia.integration_mekanism.text": "Wearing the full Superbia armor set grants complete immunity to radiation and cures existing internal radiation.",
+  "superbia_integration.mapping.superbia_emc_mapper": "Superbia EMC Mapper",
+  "superbia_integration.mapping.pride_crafting_recipe_type_mapper": "Superbia Crafting Table Recipes"
 }
