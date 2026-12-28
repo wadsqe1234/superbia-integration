@@ -23,7 +23,7 @@ repositories {
 
 dependencies {
     // Core artifact: API plus the internal hooks used by mixins and the full-set guard.
-    compileOnly "com.superbia:superbia:3.0.0"
+    compileOnly "com.superbia:superbia:3.1.0"
     // Target mod jars: compile-time only, never packaged.
     compileOnly files(
             'libs/ProjectE-1.21.1-PE1.1.0.jar',
@@ -33,12 +33,12 @@ dependencies {
             'libs/Mekanism-1.21.1-10.7.20.86-api.jar'
     )
     // Superbia is the required runtime mod; other target mods are supplied per run directory.
-    runtimeOnly files('libs/superbia-3.0.0.jar')
+    runtimeOnly files('libs/superbia-3.1.0.jar')
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
     // Pure-JDK tests.
-    testImplementation("com.superbia:superbia:3.0.0") { transitive = false }
+    testImplementation("com.superbia:superbia:3.1.0") { transitive = false }
 }
 
 neoForge {

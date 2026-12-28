@@ -10,7 +10,9 @@
     "IrisStarVeilMixin",
     "IrisArmorStarMixin",
     "IrisWingMixin",
-    "IrisFirstPersonArmMixin"
+    "IrisFirstPersonArmMixin",
+    "IrisHorseArmorFallbackMixin",
+    "IrisWolfArmorFallbackMixin"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -22,14 +22,15 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 
 /**
- * Maps {@code superbia:pride_crafting_table} recipes for ProjectE's EMC calculation.
- * Discovered through the public {@code @RecipeTypeMapper} annotation.
+ * Maps the Precision Matter Crafting Table's shaped and shapeless recipe types for ProjectE's
+ * EMC calculation. Discovered through the public {@code @RecipeTypeMapper} annotation.
  */
 @RecipeTypeMapper(requiredMods = {"superbia"})
 public class PrideCraftingRecipeTypeMapper implements IRecipeTypeMapper {
     @Override
     public boolean canHandle(RecipeType<?> recipeType) {
-        return recipeType == SuperbiaRecipes.prideCraftingTableType();
+        return recipeType == SuperbiaRecipes.prideCraftingTableType()
+                || recipeType == SuperbiaRecipes.prideCraftingTableShapelessType();
     }
 
     @Override
@@ -120,6 +121,7 @@ public class PrideCraftingRecipeTypeMapper implements IRecipeTypeMapper {
 
     @Override
     public String getDescription() {
-        return "Maps superbia:pride_crafting_table recipes so their results get EMC from ingredients.";
+        return "Maps shaped and shapeless Superbia Precision Matter Crafting Table recipes "
+                + "so their results get EMC from ingredients.";
     }
 }

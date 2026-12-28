@@ -21,6 +21,8 @@ public final class IrisFallbackTypes {
     public static final ResourceLocation WINGS_TEX = tex("textures/iris_fallback/wings_fallback.png");
     public static final ResourceLocation ARMOR_OUTER_TEX = tex("textures/iris_fallback/cosmic/armor/star_cells_outer.png");
     public static final ResourceLocation ARMOR_INNER_TEX = tex("textures/iris_fallback/cosmic/armor/star_cells_inner.png");
+    /** Origin Core: baked 64-frame celestial overlay (64x64 per frame, 100 ms/frame). */
+    public static final ResourceLocation ORIGIN_CELESTIAL_TEX = tex("textures/iris_fallback/cosmic/origin_celestial_flipbook.png");
 
     /** Smoke flipbook: alpha-blended, tinted by vertex color. */
     public static final RenderType SMOKE_TYPE = RenderType.entityTranslucent(SMOKE_TEX);
@@ -31,8 +33,10 @@ public final class IrisFallbackTypes {
     public static final RenderType ARMOR_OUTER_TYPE = RenderType.entityTranslucentEmissive(ARMOR_OUTER_TEX);
     public static final RenderType ARMOR_INNER_TYPE = RenderType.entityTranslucentEmissive(ARMOR_INNER_TEX);
     public static final RenderType WINGS_TYPE = RenderType.entityTranslucentEmissive(WINGS_TEX);
+    /** Plain translucent; emissive would bloom the pearl under MakeUp. */
+    public static final RenderType ORIGIN_CELESTIAL_TYPE = RenderType.entityTranslucent(ORIGIN_CELESTIAL_TEX);
 
-    /** Item star overlay: 48 frames at 50 ms, or 16 frames at 200 ms for armor icons. */
+    /** Item overlay frame count and frame duration. */
     public record Overlay(RenderType type, int frames, long frameMs) {}
 
     private static final Map<String, Overlay> ITEM_OVERLAYS = new HashMap<>();
@@ -48,6 +52,13 @@ public final class IrisFallbackTypes {
             ResourceLocation rl = tex("textures/iris_fallback/legacy/item/superbia_" + k + "_stars.png");
             ITEM_OVERLAYS.put(k, new Overlay(RenderType.entityTranslucent(rl), 16, 200L));
         }
+        // Origin Core: 64 frames at 100 ms (6.4 s loop).
+        ITEM_OVERLAYS.put("origin_core", new Overlay(ORIGIN_CELESTIAL_TYPE, 64, 100L));
+        // New mount armor item icons use one static baked star layer inside the icon mask.
+        ITEM_OVERLAYS.put("horse_armor", new Overlay(RenderType.entityTranslucent(
+                tex("textures/iris_fallback/cosmic/armor/horse_armor_icon_stars.png")), 1, 1000L));
+        ITEM_OVERLAYS.put("wolf_armor", new Overlay(RenderType.entityTranslucent(
+                tex("textures/iris_fallback/cosmic/armor/wolf_armor_icon_stars.png")), 1, 1000L));
     }
 
     public static Overlay itemOverlay(String key) {
@@ -70,6 +81,28 @@ public final class IrisFallbackTypes {
 
     public static RenderType currentArmorStarType() {
         return ARMOR_STARS[armorStarFrame()];
+    }
+
+    /** Baked 16-frame star overlays (200 ms/frame) for the Superbia mount armor entity layers. */
+    private static final RenderType[] HORSE_ARMOR_STARS = new RenderType[16];
+    private static final RenderType[] WOLF_ARMOR_STARS = new RenderType[16];
+
+    static {
+        for (int i = 0; i < 16; i++) {
+            ResourceLocation horse = tex(String.format("textures/iris_fallback/cosmic/armor/horse_stars_%02d.png", i));
+            ResourceLocation wolf = tex(String.format("textures/iris_fallback/cosmic/armor/wolf_stars_%02d.png", i));
+            // Non-emissive so MakeUp does not overexpose the specks.
+            HORSE_ARMOR_STARS[i] = RenderType.entityTranslucent(horse);
+            WOLF_ARMOR_STARS[i] = RenderType.entityTranslucent(wolf);
+        }
+    }
+
+    public static RenderType currentHorseArmorStarType() {
+        return HORSE_ARMOR_STARS[armorStarFrame()];
+    }
+
+    public static RenderType currentWolfArmorStarType() {
+        return WOLF_ARMOR_STARS[armorStarFrame()];
     }
 
     public static int frame() {

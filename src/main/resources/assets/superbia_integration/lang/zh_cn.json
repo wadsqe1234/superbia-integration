@@ -1,17 +1,17 @@
 {
   "guide.superbia.integration_projecte.title": "等价交换（ProjectE）联动",
-  "guide.superbia.integration_projecte.text": "安装等价交换（ProjectE）后，Superbia 物品的 EMC 按以下方式计算：\n- 精密物质工作台配方制作的物品，按配方材料计算 EMC。\n- 本源解析器产出的每个核心 = 当前配置数量的对应原版材料 + 1 个微型人造黑洞。\n- 物质凝聚器产出的微型人造黑洞 = 当前配置的每次产出所需物品数量。\n- 人造暗物质固定为 2,048。",
+  "guide.superbia.integration_projecte.text": "Superbia 物品的 EMC 按以下方式计算：\n- 精密物质工作台配方制作的物品，按配方材料计算 EMC。\n- 本源解析器产出的每个核心 = 当前配置数量的对应原版材料 + 1 个微型人造黑洞。\n- 物质凝聚器产出的微型人造黑洞 = 当前配置的每次产出所需物品数量。\n- 人造暗物质固定为 2,048。",
   "guide.superbia.integration_create.title": "机械动力（Create）联动",
-  "guide.superbia.integration_create.text": "安装机械动力（Create）后，Superbia 机器可以自动化：\n- 漏斗、溜槽与机械手可以向暗物质实验室、物质凝聚器和本源解析器插入或抽出物品。\n- 虚妄狂想之胄自带工程师护目镜的能力。人造基岩头盔可与工程师护目镜无序合成来安装：安装后头盔获得护目镜视野并显示金色的工程师护目镜提示。把已安装的头盔单独放在合成台即可取下护目镜。",
+  "guide.superbia.integration_create.text": "Superbia 机器可以自动化：\n- 漏斗、溜槽与机械手可以向暗物质实验室、物质凝聚器和本源解析器插入或抽出物品。\n- 虚妄狂想之胄自带工程师护目镜的能力。人造基岩头盔可与工程师护目镜无序合成来安装：安装后头盔获得护目镜视野并显示金色的工程师护目镜提示。把已安装的头盔单独放在合成台即可取下护目镜。",
   "guide.superbia.integration_create.tips": "护目镜的安装配方仅在安装 Create 时存在。",
   "gui.superbia_integration.ae2.interface_storage": "黑洞存储：%s",
   "gui.superbia_integration.ae2.interface_storage.unbound": "黑洞交互接口（未绑定）",
   "guide.superbia.integration_ae2.title": "AE2 联动：存储总线直连",
-  "guide.superbia.integration_ae2.text": "安装应用能源2（AE2）后，将 AE2 的 ME 存储总线贴在已绑定存储频道的 Superbia 人造黑洞交互接口上，即可直接读写该频道的物品。访问权限跟随绑定接口的玩家；接口未绑定或绑定已失效时不可用。",
+  "guide.superbia.integration_ae2.text": "将 AE2 的 ME 存储总线贴在已绑定存储频道的 Superbia 人造黑洞交互接口上，即可直接读写该频道的物品。访问权限跟随绑定接口的玩家；接口未绑定或绑定已失效时不可用。",
   "guide.superbia.integration_iris.title": "Iris 光影回退渲染",
-  "guide.superbia.integration_iris.text": "安装 Iris 且正在使用光影包时，Superbia 的自定义着色器效果无法由光影包绘制。附属会在客户端检测该状态，并切换到烘焙回退层；玩法、伤害与时序均不变。",
+  "guide.superbia.integration_iris.text": "使用 Iris 光影包时，Superbia 的自定义着色器效果无法由光影包绘制。附属会在客户端检测该状态，并切换到烘焙回退层；玩法、伤害与时序均不变。",
   "guide.superbia.integration_mekanism.title": "Mekanism 辐射防护联动",
   "guide.superbia.integration_mekanism.text": "穿戴整套Superbia盔甲可以完全免疫辐射效果，同时治愈已有的体内辐射。",
   "superbia_integration.mapping.superbia_emc_mapper": "Superbia EMC 映射器",
-  "superbia_integration.mapping.pride_crafting_recipe_type_mapper": "Superbia 工作台配方映射"
+  "superbia_integration.mapping.pride_crafting_recipe_type_mapper": "Superbia 精密工作台配方映射"
 }
