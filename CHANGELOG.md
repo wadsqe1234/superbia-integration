@@ -10,13 +10,11 @@
 ### Changed
 
 - Updated the required Superbia version to 3.1.0.
-- Removed the "when a mod is installed" prefix sentences from all guide texts (ProjectE, Create, AE2 and Iris) in English and Simplified Chinese.
+
 - Shortened and standardized comments in the new Iris fallback code.
 
 ### Fixed
 
-- Pending vanilla armor batches are now flushed before drawing the new mount armor star overlays, so the baked stars render above the base armor.
-- Completed the missing baked item-icon overlays for Superbia Horse Armor and Wolf Armor.
 - ProjectE EMC mapping now recognizes the Precision Matter Crafting Table's 9x9 shapeless recipe type (`superbia:pride_crafting_table_shapeless`), so shapeless results such as the Origin Core receive EMC from their ingredients.
 
 ## [1.0.0] - 2026-12-25
