@@ -59,6 +59,9 @@ public final class IrisFallbackTypes {
                 tex("textures/iris_fallback/cosmic/armor/horse_armor_icon_stars.png")), 1, 1000L));
         ITEM_OVERLAYS.put("wolf_armor", new Overlay(RenderType.entityTranslucent(
                 tex("textures/iris_fallback/cosmic/armor/wolf_armor_icon_stars.png")), 1, 1000L));
+        // Knife fallback reuses the Superbia sword's 48-frame baked star sequence, clipped to the blade mask.
+        ITEM_OVERLAYS.put("superbia_knife_blade", new Overlay(RenderType.entityTranslucent(
+                tex("textures/iris_fallback/cosmic/knife_blade_sword_stars.png")), 48, 50L));
     }
 
     public static Overlay itemOverlay(String key) {

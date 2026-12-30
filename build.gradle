@@ -19,26 +19,36 @@ tasks.withType(JavaCompile).configureEach {
 repositories {
     mavenLocal()
     mavenCentral()
+    maven { url = 'https://maven.neoforged.net/releases' }
+    maven { url = 'https://maven.blamejared.com' }
+    maven { url = 'https://maven.saps.dev/releases' }
+    maven { url = 'https://maven.architectury.dev' }
+    maven { url = 'https://maven.latvian.dev/releases' }
+    maven { url = 'https://jitpack.io' }
 }
 
 dependencies {
-    // Core artifact: API plus the internal hooks used by mixins and the full-set guard.
-    compileOnly "com.superbia:superbia:3.1.0"
+    // Core jar: API plus the internal hooks used by mixins and the full-set guard.
+    compileOnly files('libs/superbia-3.1.1.jar')
     // Target mod jars: compile-time only, never packaged.
     compileOnly files(
             'libs/ProjectE-1.21.1-PE1.1.0.jar',
             'libs/create-1.21.1-6.0.10.jar',
             'libs/appliedenergistics2-19.2.20.jar',
             'libs/curios-neoforge-9.6.1-1.21.1.jar',
-            'libs/Mekanism-1.21.1-10.7.20.86-api.jar'
+            'libs/Mekanism-1.21.1-10.7.20.86-api.jar',
+            'libs/FarmersDelight-1.21.1-1.3.4.jar'
     )
     // Superbia is the required runtime mod; other target mods are supplied per run directory.
-    runtimeOnly files('libs/superbia-3.1.0.jar')
+    runtimeOnly files('libs/superbia-3.1.1.jar')
+    // Dev-client only, matching the core's test environment.
+    runtimeOnly "mezz.jei:jei-1.21.1-neoforge:19.76.1.481"
+    runtimeOnly "dev.latvian.mods:kubejs-neoforge:2101.7.2-build.382"
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
     // Pure-JDK tests.
-    testImplementation("com.superbia:superbia:3.1.0") { transitive = false }
+    testImplementation files('libs/superbia-3.1.1.jar')
 }
 
 neoForge {
@@ -115,10 +125,11 @@ tasks.register('syncTargetMods') {
         def guideme = file('libs/guideme-21.1.22.jar')
         def curios = file('libs/curios-neoforge-9.6.1-1.21.1.jar')
         def mekanism = file('libs/Mekanism-1.21.1-10.7.20.86.jar')
+        def farmersdelight = file('libs/FarmersDelight-1.21.1-1.3.4.jar')
         def scenarios = [
-                'run'              : [projecte, create, ae2, guideme, curios, mekanism],
-                'run-all'          : [projecte, create, ae2, guideme, curios, mekanism],
-                'run-server-all'   : [projecte, create, ae2, guideme, curios, mekanism],
+                'run'              : [projecte, create, ae2, guideme, curios, mekanism, farmersdelight],
+                'run-all'          : [projecte, create, ae2, guideme, curios, mekanism, farmersdelight],
+                'run-server-all'   : [projecte, create, ae2, guideme, curios, mekanism, farmersdelight],
                 'run-server-pe'    : [projecte],
                 'run-server-create': [create],
                 'run-server-ae2'   : [ae2, guideme],

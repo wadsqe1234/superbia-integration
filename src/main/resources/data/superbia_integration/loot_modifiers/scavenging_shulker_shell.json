@@ -1,0 +1,26 @@
+{
+  "type": "superbia_integration:add_item",
+  "conditions": [
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "attacker",
+      "predicate": {
+        "equipment": {
+          "mainhand": {
+            "items": "#superbia_integration:knife_loot"
+          }
+        }
+      }
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type": "minecraft:shulker"
+      }
+    }
+  ],
+  "item": "minecraft:shulker_shell",
+  "count": 9,
+  "trigger_item": "minecraft:shulker_shell"
+}

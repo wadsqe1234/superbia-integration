@@ -1,0 +1,38 @@
+{
+  "type": "superbia:pride_crafting_table",
+  "pattern": [
+    "         ",
+    "         ",
+    "     SU  ",
+    "    SU   ",
+    "   SU    ",
+    "   B     ",
+    "  C      ",
+    "         ",
+    "         "
+  ],
+  "key": {
+    "S": {
+      "item": "superbia:superbia_ingot"
+    },
+    "U": {
+      "item": "superbia:unstable_superbia_ingot"
+    },
+    "B": {
+      "item": "superbia:artificial_bedrock"
+    },
+    "C": {
+      "item": "superbia:pride_origin_core"
+    }
+  },
+  "result": {
+    "id": "superbia_integration:superbia_knife",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "superbia_integration:integration_supported",
+      "modid": "farmersdelight"
+    }
+  ]
+}

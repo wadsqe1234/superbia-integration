@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "entries": [
+    "superbia_integration:scavenging_feather",
+    "superbia_integration:scavenging_ham_from_hoglin",
+    "superbia_integration:scavenging_ham_from_pig",
+    "superbia_integration:scavenging_leather",
+    "superbia_integration:scavenging_rabbit_hide",
+    "superbia_integration:scavenging_shulker_shell",
+    "superbia_integration:scavenging_smoked_ham_from_hoglin",
+    "superbia_integration:scavenging_smoked_ham_from_pig",
+    "superbia_integration:scavenging_string"
+  ]
+}

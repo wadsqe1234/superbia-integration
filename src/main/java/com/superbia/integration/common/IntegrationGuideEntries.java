@@ -14,6 +14,7 @@ public final class IntegrationGuideEntries {
     public static final String AE2_ENTRY_ID = "integration_ae2";
     public static final String IRIS_ENTRY_ID = "integration_iris";
     public static final String MEKANISM_ENTRY_ID = "integration_mekanism";
+    public static final String FARMERSDELIGHT_ENTRY_ID = "integration_farmersdelight";
 
     private IntegrationGuideEntries() {
     }
@@ -24,6 +25,7 @@ public final class IntegrationGuideEntries {
         boolean ae2 = false;
         boolean iris = false;
         boolean mekanism = false;
+        boolean farmersdelight = false;
         if (Integrations.isIntegrationSupported("projecte")) {
             projecte = GuideApi.register(projecteEntry());
         }
@@ -39,8 +41,11 @@ public final class IntegrationGuideEntries {
         if (Integrations.isIntegrationSupported("mekanism")) {
             mekanism = GuideApi.register(mekanismEntry());
         }
-        IntegrationLog.info("guide entries registered to core API (projecte={}, create={}, ae2={}, iris={}, mekanism={})",
-                projecte, create, ae2, iris, mekanism);
+        if (Integrations.isIntegrationSupported("farmersdelight")) {
+            farmersdelight = GuideApi.register(farmersDelightEntry());
+        }
+        IntegrationLog.info("guide entries registered to core API (projecte={}, create={}, ae2={}, iris={}, mekanism={}, farmersdelight={})",
+                projecte, create, ae2, iris, mekanism, farmersdelight);
     }
 
     private static GuideEntry projecteEntry() {
@@ -145,6 +150,26 @@ public final class IntegrationGuideEntries {
                 List.of(),
                 List.of(),
                 List.of("mekanism", "radiation", "rad", "辐射", "辐射防护"),
+                ""
+        );
+    }
+
+    private static GuideEntry farmersDelightEntry() {
+        return new GuideEntry(
+                FARMERSDELIGHT_ENTRY_ID,
+                GuideCategory.INTRO,
+                7,
+                id("superbia_integration", "superbia_knife"),
+                List.of(
+                        id("superbia_integration", "artificial_bedrock_knife"),
+                        id("superbia_integration", "superbia_knife")
+                ),
+                List.of(
+                        id("superbia_integration", "artificial_bedrock_knife_smithing"),
+                        id("superbia_integration", "farmersdelight/superbia_knife")
+                ),
+                List.of(),
+                List.of("farmersdelight", "farmer's delight", "knife", "农夫乐事", "乐事", "小刀"),
                 ""
         );
     }

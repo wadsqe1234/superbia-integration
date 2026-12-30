@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "superbia_integration:superbia_knife",
+      "required": false
+    }
+  ]
+}

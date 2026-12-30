@@ -13,8 +13,9 @@ public final class Integrations {
     }
 
     public static void init(IEventBus modBus) {
-        IntegrationLog.info("detecting integrations: projecte={}, create={}, ae2={}, curios={}, iris={}, mekanism={}",
-                present("projecte"), present("create"), present("ae2"), present("curios"), present("iris"), present("mekanism"));
+        IntegrationLog.info("detecting integrations: projecte={}, create={}, ae2={}, curios={}, iris={}, mekanism={}, farmersdelight={}",
+                present("projecte"), present("create"), present("ae2"), present("curios"), present("iris"),
+                present("mekanism"), present("farmersdelight"));
 
         if (present("projecte")) {
             IntegrationLog.info("projecte detected (version {})", installedVersion("projecte"));
@@ -70,6 +71,17 @@ public final class Integrations {
         } else {
             IntegrationLog.info("mekanism integration skipped (mod mekanism not loaded)");
         }
+
+        if (present("farmersdelight")) {
+            IntegrationLog.info("farmersdelight detected (version {})", installedVersion("farmersdelight"));
+            try {
+                com.superbia.integration.farmersdelight.FarmersDelightIntegration.init(modBus);
+            } catch (Throwable t) {
+                IntegrationLog.error("farmersdelight integration failed to start", t);
+            }
+        } else {
+            IntegrationLog.info("farmersdelight integration skipped (mod farmersdelight not loaded)");
+        }
     }
 
     static boolean present(String modid) {
@@ -79,7 +91,7 @@ public final class Integrations {
     /** True when the optional mod with this id is loaded. */
     public static boolean isIntegrationSupported(String modid) {
         return switch (modid) {
-            case "projecte", "create", "ae2", "curios", "iris", "mekanism" -> present(modid);
+            case "projecte", "create", "ae2", "curios", "iris", "mekanism", "farmersdelight" -> present(modid);
             default -> false;
         };
     }

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "superbia:artificial_bedrock_smithing_template"
+  },
+  "base": {
+    "item": "farmersdelight:diamond_knife"
+  },
+  "addition": {
+    "item": "superbia:artificial_bedrock"
+  },
+  "result": {
+    "id": "superbia_integration:artificial_bedrock_knife",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "superbia_integration:integration_supported",
+      "modid": "farmersdelight"
+    }
+  ]
+}

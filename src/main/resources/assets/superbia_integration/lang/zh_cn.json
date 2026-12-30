@@ -13,5 +13,13 @@
   "guide.superbia.integration_mekanism.title": "Mekanism 辐射防护联动",
   "guide.superbia.integration_mekanism.text": "穿戴整套Superbia盔甲可以完全免疫辐射效果，同时治愈已有的体内辐射。",
   "superbia_integration.mapping.superbia_emc_mapper": "Superbia EMC 映射器",
-  "superbia_integration.mapping.pride_crafting_recipe_type_mapper": "Superbia 精密工作台配方映射"
+  "superbia_integration.mapping.pride_crafting_recipe_type_mapper": "Superbia 精密工作台配方映射",
+  "item.superbia_integration.superbia_knife": "现实坍缩之刃",
+  "guide.superbia.integration_farmersdelight.title": "农夫乐事（Farmer's Delight）联动",
+  "guide.superbia.integration_farmersdelight.text": "人造基岩刀：拥有高耐久度和高攻击伤害。\n\n现实坍缩之刃：无限耐久，攻击伤害极高，击杀生物可以获得比普通刀更多的战利品。",
+  "tooltip.superbia_integration.massive_attack_damage": "大量",
+  "death.attack.reality_collapse": "%1$s 被 %2$s 从现实中抹除",
+  "item.superbia_integration.artificial_bedrock_knife": "人造基岩刀",
+  "item.superbia_integration.superbia_knife.desc": "它并不能切碎现实，但可以切肉。",
+  "item.superbia_integration.artificial_bedrock_knife.desc": "耐用，可靠。"
 }

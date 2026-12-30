@@ -13,5 +13,13 @@
   "guide.superbia.integration_mekanism.title": "Mekanism Radiation Protection",
   "guide.superbia.integration_mekanism.text": "Wearing the full Superbia armor set grants complete immunity to radiation and cures existing internal radiation.",
   "superbia_integration.mapping.superbia_emc_mapper": "Superbia EMC Mapper",
-  "superbia_integration.mapping.pride_crafting_recipe_type_mapper": "Superbia Precision Crafting Recipes"
+  "superbia_integration.mapping.pride_crafting_recipe_type_mapper": "Superbia Precision Crafting Recipes",
+  "item.superbia_integration.superbia_knife": "Blade of Reality Collapse",
+  "guide.superbia.integration_farmersdelight.title": "Farmer's Delight Integration",
+  "guide.superbia.integration_farmersdelight.text": "Artificial Bedrock Knife: high durability and high attack damage.\n\nBlade of Reality Collapse: infinite durability, extremely high attack damage, and killing mobs yields more loot than an ordinary knife.",
+  "tooltip.superbia_integration.massive_attack_damage": "Massive",
+  "death.attack.reality_collapse": "%1$s was erased from reality by %2$s",
+  "item.superbia_integration.artificial_bedrock_knife": "Artificial Bedrock Knife",
+  "item.superbia_integration.superbia_knife.desc": "It cannot slice reality, but it can slice meat.",
+  "item.superbia_integration.artificial_bedrock_knife.desc": "Durable, reliable."
 }
