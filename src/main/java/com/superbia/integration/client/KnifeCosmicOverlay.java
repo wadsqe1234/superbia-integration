@@ -10,7 +10,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
 
-/** Wraps the Taixu Knife model in the core cosmic overlay, masked to the blade only. */
+/** Wraps the Blade of Reality Collapse model in the core cosmic overlay, masked to the blade only. */
 @EventBusSubscriber(modid = SuperbiaIntegration.MODID, value = Dist.CLIENT)
 public final class KnifeCosmicOverlay {
     private static final ResourceLocation MODEL_ID =
